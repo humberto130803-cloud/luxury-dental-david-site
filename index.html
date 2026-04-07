@@ -1,18 +1,433 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#3D3535" />
-    <meta name="description" content="Luxury Dental David — Clínica dental premium en David, Chiriquí. Diseño de sonrisa, blanqueamiento, carillas y más. Agenda tu cita: 6017-0066." />
-    <title>Luxury Dental David | Clínica Dental Premium en David, Chiriquí</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist — Naturalización Pacheco Araoz</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --border: #E2DFD8;
+    --text: #1A1A1A;
+    --muted: #6B6560;
+    --accent: #2D5A27;
+    --accent-light: #E8F0E7;
+    --red: #9B2C2C;
+    --red-light: #FEF2F2;
+    --amber: #92600A;
+    --amber-light: #FFFBEB;
+    --blue: #1E4D8C;
+    --blue-light: #EFF6FF;
+    --done-bg: #F0FAF0;
+    --strike: #A8A29E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 2rem 1.5rem;
+    line-height: 1.55;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: .25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: .85rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.25rem;
+  }
+
+  .sync-status {
+    font-size: .72rem;
+    color: var(--muted);
+    float: right;
+    margin-top: -1.8rem;
+  }
+  .sync-status.syncing { color: var(--amber); }
+  .sync-status.error { color: var(--red); }
+  .sync-status.ok { color: var(--accent); }
+
+  .legend {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    font-size: .78rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-red { background: var(--red); }
+  .dot-amber { background: var(--amber); }
+  .dot-blue { background: var(--blue); }
+  .dot-green { background: var(--accent); }
+
+  .section {
+    margin-bottom: 2rem;
+  }
+
+  .section-header {
+    font-weight: 700;
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: .75rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  .section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .85rem 1rem;
+    margin-bottom: .5rem;
+    display: grid;
+    grid-template-columns: 28px 42px 1fr auto;
+    align-items: start;
+    gap: .6rem;
+    transition: background .15s;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .row:hover { background: #FDFCFA; }
+
+  .row.checked {
+    background: var(--done-bg);
+    border-color: #C6DFC4;
+  }
+
+  .row.checked .task-text { text-decoration: line-through; color: var(--strike); }
+  .row.checked .prueba { color: var(--strike); }
+  .row.checked .priority { opacity: .4; }
+
+  .checkbox {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all .15s;
+  }
+
+  .row.checked .checkbox {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .checkmark {
+    display: none;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .row.checked .checkmark { display: block; }
+
+  .prueba {
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border-radius: 4px;
+    padding: 2px 6px;
+    text-align: center;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+
+  .task-text {
+    font-size: .88rem;
+  }
+
+  .note {
+    display: block;
+    font-size: .76rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .priority {
+    font-size: .68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .p-oficina { background: var(--red-light); color: var(--red); }
+  .p-externo { background: var(--amber-light); color: var(--amber); }
+  .p-cliente { background: var(--blue-light); color: var(--blue); }
+  .p-listo { background: var(--accent-light); color: var(--accent); }
+
+  .counter {
+    text-align: center;
+    font-size: .82rem;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .counter strong { color: var(--accent); }
+
+  .share-banner {
+    background: var(--blue-light);
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: .8rem;
+    color: var(--blue);
+    display: none;
+    align-items: center;
+    gap: .5rem;
+  }
+  .share-banner button {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: .75rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    .row { grid-template-columns: 28px 1fr; }
+    .prueba { display: none; }
+    .priority { grid-column: 2; justify-self: start; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Naturalización — Alberto S. Pacheco Araoz</h1>
+  <p class="subtitle">Checklist de documentación pendiente · Linares & Linares</p>
+  <div class="sync-status" id="syncStatus"></div>
+
+  <div class="share-banner" id="shareBanner">
+    <span>Comparte este link con los demás usuarios para que todos vean el mismo checklist:</span>
+    <button onclick="copyLink()">Copiar link</button>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="dot dot-red"></span> Redactar en oficina</div>
+    <div class="legend-item"><span class="dot dot-amber"></span> Gestión externa</div>
+    <div class="legend-item"><span class="dot dot-blue"></span> Depende del cliente</div>
+    <div class="legend-item"><span class="dot dot-green"></span> Listo / en camino</div>
+  </div>
+
+  <!-- SECTION: YA LISTAS -->
+  <div class="section">
+    <div class="section-header">Ya listas o en camino</div>
+    <div class="row checked" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#8</span><div class="task-text">Copia autenticada del Carné de Residente Permanente por el Tribunal Electoral</div><span class="priority p-listo">Listo</span></div>
+    <div class="row checked" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#13</span><div class="task-text">Certificado de Salud — Centro Médico Villarreal</div><span class="priority p-listo">Listo</span></div>
+    <div class="row checked" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#14</span><div class="task-text">Certificación de copias de pasaporte peruano por Consulado + MIRE</div><span class="priority p-listo">Listo</span></div>
+    <div class="row checked" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#15</span><div class="task-text">Ley de Nacionalidad del Perú certificada por Consulado + MIRE</div><span class="priority p-listo">Listo</span></div>
+    <div class="row checked" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#26</span><div class="task-text">Copia de Resolución N° 17441 (Permanencia Definitiva)</div><span class="priority p-listo">Listo</span></div>
+    <div class="row checked" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#27</span><div class="task-text">Formato de entrevista de Naturalización completado por el cliente</div><span class="priority p-listo">Listo</span></div>
+  </div>
+
+  <!-- SECTION: REDACTAR EN OFICINA -->
+  <div class="section">
+    <div class="section-header">Redactar en oficina</div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#1</span><div class="task-text">Poder Especial autenticado ante Notario<span class="note">Redactar y coordinar cita de firma con el cliente ante Notario.</span></div><span class="priority p-oficina">Oficina</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#3</span><div class="task-text">Declaración Jurada Notarial de renuncia a nacionalidad<span class="note">Redactar. Timbres B/8.00. Requiere firma del cliente ante Notario + huella.</span></div><span class="priority p-oficina">Oficina</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#12</span><div class="task-text">Carta explicativa de domicilio de NOVA LIFE INVESTMENT, CORP.<span class="note">Redactar para firma del Representante Legal (Pacheco mismo).</span></div><span class="priority p-oficina">Oficina</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#28</span><div class="task-text">Copia de cédula e idoneidad del abogado Eduardo Linares, cotejada ante Notario<span class="note">Preparar y cotejar.</span></div><span class="priority p-oficina">Oficina</span></div>
+  </div>
+
+  <!-- SECTION: GESTIÓN EXTERNA -->
+  <div class="section">
+    <div class="section-header">Gestión externa (instituciones)</div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#4</span><div class="task-text">Antecedentes penales de Panamá — DIJ<span class="note">Solicitar con nombre completo + N° de carné. Vigencia: 30 días. No hacerlo demasiado temprano.</span></div><span class="priority p-externo">Externo</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#5</span><div class="task-text">Certificado Consular de Antecedentes Penales — Consulado del Perú + certificar en MIRE<span class="note">Gestionar en Consulado. Luego certificar en Ministerio de Relaciones Exteriores.</span></div><span class="priority p-externo">Externo</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#7</span><div class="task-text">Certificación de Carné de Residente Permanente — Tribunal Electoral<span class="note">Solicitar en Cedulación del Tribunal Electoral.</span></div><span class="priority p-externo">Externo</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#9</span><div class="task-text">Certificación de Estatus Migratorio — Servicio Nacional de Migración<span class="note">Timbres B/8.00. Vigencia: 90 días.</span></div><span class="priority p-externo">Externo</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#10</span><div class="task-text">Paz y Salvo de la DGI<span class="note">Nombre completo + N° de carné + firma.</span></div><span class="priority p-externo">Externo</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#6</span><div class="task-text">Acta de Nacimiento del Registro Civil del Perú, apostillada<span class="note">Verificar si el cliente ya la tiene. Si no, gestionar apostilla.</span></div><span class="priority p-externo">Externo</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#21</span><div class="task-text">Certificado de Registro Público — Finca de NOVA LIFE INVESTMENT, CORP.<span class="note">Solicitar en Registro Público. Completar N° de Folio Real en la solicitud.</span></div><span class="priority p-externo">Externo</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#22</span><div class="task-text">Certificado de Registro Público — GOLDEN LIBERTY FOUNDATION (Folio 25056689)</div><span class="priority p-externo">Externo</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#24</span><div class="task-text">Certificado de Registro Público — NOVA LIFE INVESTMENT, CORP.<span class="note">Acredita a Pacheco como Director-Presidente y Rep. Legal.</span></div><span class="priority p-externo">Externo</span></div>
+  </div>
+
+  <!-- SECTION: COTEJAR / NOTARIAR -->
+  <div class="section">
+    <div class="section-header">Cotejar o notariar</div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#11</span><div class="task-text">Copia cotejada del recibo de servicio público (luz/agua) a nombre de NOVA LIFE<span class="note">Obtener recibo reciente y llevar a cotejar ante Notario.</span></div><span class="priority p-oficina">Oficina</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#17</span><div class="task-text">Declaración de Renta (2 años: 2024 y 2025) + constancia DGI + recibo de pago, cotejados<span class="note">Firmada por CPA y autenticada. Si es copia, debe estar notariada.</span></div><span class="priority p-oficina">Oficina</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#18</span><div class="task-text">Certificación Contable de ingresos, autenticada ante Notario</div><span class="priority p-oficina">Oficina</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#20</span><div class="task-text">Copia de Escritura Pública de compraventa N° 25,123, cotejada ante Notario</div><span class="priority p-oficina">Oficina</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#23</span><div class="task-text">Copia del Reglamento de GOLDEN LIBERTY FOUNDATION, cotejada ante Notario</div><span class="priority p-oficina">Oficina</span></div>
+  </div>
+
+  <!-- SECTION: DEPENDE DEL CLIENTE -->
+  <div class="section">
+    <div class="section-header">Depende del cliente</div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#2</span><div class="task-text">3 fotos tamaño carné (3.5cm × 4.5cm) — vestimenta formal, saco y corbata<span class="note">Recordarle al cliente. La solicitud dice 2, debe ser 3.</span></div><span class="priority p-cliente">Cliente</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#16</span><div class="task-text">Carta de referencia bancaria — Banco General, 4 cifras medias, dirigida al SNM<span class="note">El cliente debe solicitar en su banco. Vigencia: 30 días. No pedir demasiado temprano.</span></div><span class="priority p-cliente">Cliente</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#19</span><div class="task-text">Copia de cédula e idoneidad del Contador Público Autorizado<span class="note">Solicitar al CPA que prepara la certificación contable.</span></div><span class="priority p-cliente">Cliente</span></div>
+    <div class="row" onclick="toggle(this)"><div class="checkbox"><span class="checkmark">✓</span></div><span class="prueba">#25</span><div class="task-text">Original del Aviso de Operación de NOVA LIFE INVESTMENT, CORP.<span class="note">El cliente debe proporcionar el original.</span></div><span class="priority p-cliente">Cliente</span></div>
+  </div>
+
+  <div class="counter" id="counter"></div>
+</div>
+
+<script>
+  const API = 'https://jsonblob.com/api/jsonBlob';
+  let blobId = location.hash.slice(1) || null;
+  let saving = false;
+  let lastState = null;
+
+  function getState() {
+    return Array.from(document.querySelectorAll('.row')).map(r => r.classList.contains('checked'));
+  }
+
+  function applyState(state) {
+    const rows = document.querySelectorAll('.row');
+    state.forEach((checked, i) => {
+      if (i < rows.length) {
+        rows[i].classList.toggle('checked', checked);
+      }
+    });
+    updateCounter();
+  }
+
+  function setStatus(text, cls) {
+    const el = document.getElementById('syncStatus');
+    el.textContent = text;
+    el.className = 'sync-status ' + (cls || '');
+  }
+
+  async function createBlob() {
+    const state = getState();
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ checked: state })
+    });
+    const loc = res.headers.get('Location');
+    blobId = loc.split('/').pop();
+    location.hash = blobId;
+    document.getElementById('shareBanner').style.display = 'flex';
+    setStatus('Sincronizado', 'ok');
+  }
+
+  async function saveState() {
+    if (!blobId || saving) return;
+    saving = true;
+    setStatus('Guardando...', 'syncing');
+    try {
+      await fetch(API + '/' + blobId, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ checked: getState() })
+      });
+      lastState = JSON.stringify(getState());
+      setStatus('Sincronizado', 'ok');
+    } catch (e) {
+      setStatus('Error al guardar', 'error');
+    }
+    saving = false;
+  }
+
+  async function loadState() {
+    if (!blobId) return;
+    try {
+      const res = await fetch(API + '/' + blobId, {
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!res.ok) throw new Error('Not found');
+      const data = await res.json();
+      const remote = JSON.stringify(data.checked);
+      if (remote !== lastState) {
+        applyState(data.checked);
+        lastState = remote;
+        setStatus('Sincronizado', 'ok');
+      }
+    } catch (e) {
+      setStatus('Error de conexión', 'error');
+    }
+  }
+
+  function toggle(row) {
+    row.classList.toggle('checked');
+    updateCounter();
+    saveState();
+  }
+
+  function updateCounter() {
+    const all = document.querySelectorAll('.row');
+    const done = document.querySelectorAll('.row.checked');
+    document.getElementById('counter').innerHTML =
+      `<strong>${done.length}</strong> de <strong>${all.length}</strong> completados`;
+  }
+
+  function copyLink() {
+    navigator.clipboard.writeText(location.href).then(() => {
+      const btn = document.querySelector('.share-banner button');
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => btn.textContent = 'Copiar link', 2000);
+    });
+  }
+
+  // Init
+  updateCounter();
+  (async () => {
+    if (blobId) {
+      setStatus('Cargando...', 'syncing');
+      await loadState();
+    } else {
+      setStatus('Creando sesión...', 'syncing');
+      await createBlob();
+    }
+    // Poll every 3 seconds
+    setInterval(loadState, 3000);
+  })();
+</script>
+</body>
 </html>
